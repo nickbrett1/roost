@@ -16,13 +16,16 @@ services:
     ports:
       - "0.0.0.0:3008:3000"
 
-    environment: {}
+    environment:
+      # An agent answers one tunnel request at a time, so a hub request can
+      # queue behind an in-flight turn. The 10s default is shorter than a busy
+      # turn, which surfaced as intermittent "history unavailable: 502".
+      ROOST_REQUEST_TIMEOUT_MS: "30000"
+
+    # The Homepage tile is NOT declared here. A docker-label widget can only
+    # express flat mappings, which cannot render the activity list (an array),
+    # so the tile lives in Homepage's services.yaml - see
+    # deploy/homepage-services.yaml. Declaring it here as well would create a
+    # second, conflicting tile.
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
-      - "homepage.group=Services"
-      - "homepage.name=roost"
-      - "homepage.href=http://localhost:3008/"
-      - "homepage.widget.type=customapi"
-      - "homepage.widget.url=http://localhost:3008/healthz"
-      - "homepage.widget.mappings[0].field=status"
-      - "homepage.widget.mappings[0].label=Status"
