@@ -29,9 +29,10 @@
 #     resolves, i.e. http://nas:3008/... on the NAS, not localhost.
 #   * Icons use Homepage's bundled mdi- set, so neither tile depends on the
 #     selfhst CDN. `sh-docker` was used at first and read as the wrong thing.
-#   * The project's groups already order by weight ascending (unweighted
-#     entries get 100, 200, 300...), so 700 puts the fleet panel after the
-#     other Activity tiles rather than above DeepSeek Balance.
+#   * A group orders by weight ascending, and an entry without an explicit
+#     weight gets (its position + 1) * 100 - so leaving `weight` off every
+#     entry means the file's own order is the dashboard's order. Both groups
+#     below are therefore listed alphabetically and carry no weights.
 
 # --- under the "Activity" group -------------------------------------------
 # One row per *connected* agent: its id on the left, its state and how long
@@ -42,7 +43,6 @@
       icon: mdi-robot-outline
       href: http://nas:3008/
       description: agent fleet activity
-      weight: 700
       widget:
         type: customapi
         url: http://localhost:3008/api/homepage
